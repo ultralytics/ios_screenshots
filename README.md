@@ -11,7 +11,7 @@ Welcome to the `ios_screenshots` software repository developed by Ultralytics! T
 
 ## 📝 Description
 
-The [Ultralytics ios_screenshots repository](https://github.com/ultralytics/ios_screenshots) is an automated tool designed to simplify the workflow for [iOS](https://docs.ultralytics.com/hub/app/ios) developers. By resizing screenshot images to selected [Apple App Store screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), this tool saves time and helps maintain visual consistency across your app listings. The defaults in `screenshots.py` generate `5_5`, `5_8`, `6_5`, and `12_9` output sizes; update the `formats`, `size_x`, and `size_y` lists if your App Store Connect submission requires newer device classes. For a practical demonstration, take a look at the iSky app created by Ultralytics, as seen below.
+The [Ultralytics ios_screenshots repository](https://github.com/ultralytics/ios_screenshots) is an automated tool designed to simplify the workflow for [iOS](https://developer.apple.com/ios/) developers. By resizing screenshot images to selected [Apple App Store screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), this tool saves time and helps maintain visual consistency across your app listings. The defaults in `screenshots.py` generate `5_5`, `5_8`, `6_5`, and `12_9` output sizes; update the `formats`, `size_x`, and `size_y` lists if your App Store Connect submission requires newer device classes. For a practical demonstration, take a look at the iSky app created by Ultralytics, as seen below.
 
 <p align="center">
   <a href="https://apps.apple.com/us/app/isky/id1445737240">
@@ -24,7 +24,7 @@ Below is an example of a beautifully resized image that's ready for the App Stor
 
 ## 🛠️ Requirements
 
-To use the `ios_screenshots` tool, you'll need [Python](https://www.python.org/) version 3.7 or later installed on your system. Additionally, the following package is required, which can be easily installed using [pip](https://pip.pypa.io/en/stable/) and the provided `requirements.txt` file:
+To use the `ios_screenshots` tool, you'll need [Python](https://www.python.org/) version 3.7 or later installed on your system. Additionally, the following packages are required, which can be easily installed using [pip](https://pip.pypa.io/en/stable/) and the provided `requirements.txt` file:
 
 ```bash
 # Install dependencies
