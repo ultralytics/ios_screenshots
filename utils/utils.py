@@ -21,4 +21,4 @@ def resize_image(img, height=416, width=416, mode="Fill", color=(255, 255, 255))
     if (dw > 0) or (dh > 0):  # add border
         return cv2.copyMakeBorder(img, top, bottom, left, right, cv2.BORDER_CONSTANT, value=color)
     else:  # crop to [height, width]
-        return img[abs(top) : img.shape[0] - abs(bottom), abs(left) : img.shape[1] + abs(left)]
+        return img[abs(top) : img.shape[0] - abs(bottom), abs(left) : img.shape[1] - abs(right)]
