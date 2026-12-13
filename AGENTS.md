@@ -37,4 +37,4 @@ No tests; CI (`format.yml`) runs only Ruff (py38 target), Prettier, codespell, a
 ## Pitfalls
 
 - Each script reads images from the hardcoded absolute `dir` at its top and `rm -rf`s then recreates its output sub-directory (`screenshots/` or `square/`) inside `dir` on every run.
-- `utils/utils.resize_image` is the only shared helper: `mode="Fill"` scales up and center-crops, any other mode scales down and pads with `color`.
+- `utils/utils.resize_image` is the only shared helper: `mode="Fill"` scales to cover the target and center-crops; other modes scale to fit and pad with `color` when needed.
