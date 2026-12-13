@@ -1,9 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-Ultralytics `ios_screenshots` is a small AGPL-3.0 licensed Python and OpenCV utility that batch-resizes screenshot images to Apple App Store screenshot specifications for iPhone and iPad listings.
-
 ## Core Principles (CRITICAL)
 
 **Less is more. The simplest solution is the best solution.** The action hierarchy for every change: **Delete > Replace > Add**.
@@ -32,8 +28,13 @@ After opening a PR:
 
 ```bash
 pip3 install -U -r requirements.txt # opencv-python and pillow
-python3 screenshots.py              # resize to the 5_5, 5_8, 6_5, and 12_9 App Store formats
-python3 square.py                   # resize to 512 x 512 squares
+python3 screenshots.py              # App Store sizes 5_5, 5_8, 12_9, 6_5
+python3 square.py                   # 512 x 512 squares
 ```
 
-Both scripts read their input from the `dir` constant at the top of the file and write into a new sub-directory (`screenshots/` and `square/` respectively), deleting and recreating it on each run. `utils/utils.py` holds the single shared `resize_image` helper, whose `Fill` mode crops and `Fit` mode pads.
+No tests; CI (`format.yml`) runs only Ruff (py38 target), Prettier, codespell, and lychee.
+
+## Pitfalls
+
+- Each script reads images from the hardcoded absolute `dir` at its top and `rm -rf`s then recreates its output sub-directory (`screenshots/` or `square/`) inside `dir` on every run.
+- `utils/utils.resize_image` is the only shared helper: `mode="Fill"` scales to cover the target and center-crops; other modes scale to fit and pad with `color` when needed.
